@@ -28,17 +28,20 @@ export default function CursosPage({ searchParams }: Props) {
 async function ListaCursos({ searchParams }: Props) {
   const { ruta = "" } = await searchParams;
 
-  let consulta = supabase
+  const { data, error } = await supabase
     .from("cursos")
-    .select("id, slug, titulo, descripcion, tema, nivel, lecciones, horas, rutas!inner(slug, nombre, edad_min, edad_max, color)")
+    .select("id, slug, titulo, descripcion, tema, nivel, lecciones, horas, rutas(slug, nombre, edad_min, edad_max, color)")
     .order("id");
-  if (ruta) consulta = consulta.eq("rutas.slug", ruta);
-
-  const { data: cursos, error } = await consulta;
 
   if (error) {
     return <p className="text-coral font-bold">No se pudieron cargar los cursos: {error.message}</p>;
   }
+
+  const todos = (data ?? []).map((c) => ({
+    ...c,
+    ruta: Array.isArray(c.rutas) ? c.rutas[0] : c.rutas,
+  }));
+  const cursos = ruta ? todos.filter((c) => c.ruta?.slug === ruta) : todos;
 
   return (
     <>
@@ -47,6 +50,7 @@ async function ListaCursos({ searchParams }: Props) {
           <Link
             key={f.slug}
             href={f.slug ? `/cursos?ruta=${f.slug}` : "/cursos"}
+            scroll={false}
             className={`px-4 py-2 rounded-full border-2 font-extrabold ${
               ruta === f.slug ? "bg-noche text-white border-noche" : "bg-white border-[#C9D8F2]"
             }`}
@@ -58,31 +62,32 @@ async function ListaCursos({ searchParams }: Props) {
 
       <p className="font-bold text-gris mb-4">{cursos.length} cursos encontrados</p>
 
+      {cursos.length === 0 && (
+        <p className="text-gris">No hay cursos en esta ruta todavía.</p>
+      )}
+
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {cursos.map((c) => {
-          const r = Array.isArray(c.rutas) ? c.rutas[0] : c.rutas;
-          return (
-            <article key={c.id} className="bg-white rounded-3xl border-2 border-[#E3ECFA] overflow-hidden flex flex-col">
-              <div className="h-24 p-4 flex items-end justify-between" style={{ backgroundColor: r.color + "40" }}>
-                <span className="px-3 py-1 rounded-full bg-white font-extrabold text-sm">
-                  {r.edad_min} a {r.edad_max} años
-                </span>
-                <span className="px-3 py-1 rounded-full bg-white font-extrabold text-sm">{c.tema}</span>
-              </div>
-              <div className="p-5 flex flex-col gap-2 flex-1">
-                <p className="text-sm font-extrabold text-gris uppercase">Ruta {r.nombre}</p>
-                <h2 className="font-titulo text-2xl font-bold leading-tight">{c.titulo}</h2>
-                <p className="text-gris leading-relaxed">{c.descripcion}</p>
-                <p className="text-sm font-bold text-gris">
-                  {c.lecciones} lecciones · {c.horas} h · {c.nivel}
-                </p>
-                <Link href={`/cursos/${c.slug}`} className="mt-auto py-3 rounded-xl border-2 border-noche text-center font-extrabold">
-                  Ver curso
-                </Link>
-              </div>
-            </article>
-          );
-        })}
+        {cursos.map((c) => (
+          <article key={c.id} className="bg-white rounded-3xl border-2 border-[#E3ECFA] overflow-hidden flex flex-col">
+            <div className="h-24 p-4 flex items-end justify-between" style={{ backgroundColor: (c.ruta?.color ?? "#C9D8F2") + "40" }}>
+              <span className="px-3 py-1 rounded-full bg-white font-extrabold text-sm">
+                {c.ruta?.edad_min} a {c.ruta?.edad_max} años
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white font-extrabold text-sm">{c.tema}</span>
+            </div>
+            <div className="p-5 flex flex-col gap-2 flex-1">
+              <p className="text-sm font-extrabold text-gris uppercase">Ruta {c.ruta?.nombre}</p>
+              <h2 className="font-titulo text-2xl font-bold leading-tight">{c.titulo}</h2>
+              <p className="text-gris leading-relaxed">{c.descripcion}</p>
+              <p className="text-sm font-bold text-gris">
+                {c.lecciones} lecciones · {c.horas} h · {c.nivel}
+              </p>
+              <Link href={`/cursos/${c.slug}`} className="mt-auto py-3 rounded-xl border-2 border-noche text-center font-extrabold">
+                Ver curso
+               </Link>
+            </div>
+          </article>
+        ))}
       </div>
     </>
   );

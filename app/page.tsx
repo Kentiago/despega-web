@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Mascota from "@/components/Mascota";
+import LineasLuz from "@/components/LineasLuz";
 
 const pasos = [
   { n: "1", titulo: "Aprende", texto: "Videos de 3 a 5 minutos, lecturas ilustradas y glosario con palabras explicadas.", color: "bg-sol" },
@@ -46,39 +47,49 @@ export default function Home() {
   return (
     <main>
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-6 py-16 flex flex-wrap gap-12 items-center">
-        <div className="flex-[1_1_480px]">
-          <p className="inline-block mb-4 px-4 py-1 rounded-full bg-[#FFE9A8] font-extrabold text-sm">
-            Para jóvenes de 8 a 16 años
-          </p>
-          <h1 className="font-titulo text-5xl md:text-6xl font-extrabold leading-tight mb-5">
-            Aprende a crear, programar y volar tu propio dron
-          </h1>
-          <p className="text-xl text-gris mb-7 leading-relaxed">
-            Cursos por edades con videos cortos, retos, proyectos reales y un simulador de vuelo.
-            Al final de cada ruta recibes un certificado.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/registro" className="px-7 py-4 rounded-2xl bg-cielo text-white font-extrabold text-lg">Empieza gratis</Link>
-            <Link href="/cursos" className="px-7 py-4 rounded-2xl bg-white border-2 border-[#C9D8F2] font-extrabold text-lg">Ver cursos</Link>
-          </div>
-          <ul className="flex flex-wrap gap-5 mt-7 font-bold text-sm text-gris">
-            <li>✓ Contenido revisado por docentes</li>
-            <li>✓ Autorización de padres</li>
-            <li>✓ Sin anuncios</li>
-          </ul>
-        </div>
-        <div className="flex-[1_1_380px] bg-cielo rounded-[32px] p-10 flex flex-col items-center gap-6 text-white">
-          <Mascota size={240} />
-          <div className="bg-white text-noche rounded-2xl p-5 w-full">
-            <p className="text-sm font-extrabold text-cielo">MISIÓN 3 · CONSTRUCTORES</p>
-            <p className="font-titulo text-2xl font-bold mb-3">Tu primer despegue estable</p>
-            <div className="h-3 rounded-full bg-[#E3ECFA]">
-              <div className="h-3 w-[65%] rounded-full bg-menta" />
+      <section className="fondo-espacial">
+        <LineasLuz />
+        <div className="relative z-10 max-w-6xl mx-auto px-6 py-20 flex flex-wrap gap-12 items-center">
+          <div className="flex-[1_1_480px]">
+            <p className="inline-block mb-4 px-4 py-1 rounded-full bg-white/10 border border-cyan-300/60 text-cyan-200 font-extrabold text-sm">
+              Para jóvenes de 8 a 16 años
+            </p>
+            <h1 className="font-titulo text-5xl md:text-6xl font-extrabold leading-tight mb-5 text-white texto-brillo">
+              Aprende a crear, programar y volar tu propio dron
+            </h1>
+            <p className="text-xl text-[#C7D7FF] mb-7 leading-relaxed">
+              Cursos por edades con videos cortos, retos, proyectos reales y un simulador de vuelo.
+              Al final de cada ruta recibes un certificado.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/registro" className="boton-neon px-7 py-4 rounded-2xl font-extrabold text-lg">
+                Empieza gratis
+              </Link>
+              <Link href="/cursos" className="px-7 py-4 rounded-2xl border-2 border-white/40 text-white font-extrabold text-lg hover:bg-white/10">
+                Ver cursos
+              </Link>
             </div>
-            <p className="mt-2 text-sm text-gris">Lección 6 de 9 · 120 XP para el siguiente nivel</p>
+            <ul className="flex flex-wrap gap-5 mt-7 font-bold text-sm text-[#C7D7FF]">
+              <li>✓ Contenido revisado por docentes</li>
+              <li>✓ Autorización de padres</li>
+              <li>✓ Sin anuncios</li>
+            </ul>
           </div>
-          <p className="font-bold">Hola, soy Zumbi. ¡Te acompaño en cada misión!</p>
+
+          <div className="flex-[1_1_380px] tarjeta-neon p-10 flex flex-col items-center gap-6 text-white">
+            <div className="flotar">
+              <Mascota size={240} />
+            </div>
+            <div className="bg-white/10 border border-white/20 rounded-2xl p-5 w-full">
+              <p className="text-sm font-extrabold text-cyan-300">MISIÓN 3 · CONSTRUCTORES</p>
+              <p className="font-titulo text-2xl font-bold mb-3">Tu primer despegue estable</p>
+              <div className="h-3 rounded-full bg-white/15">
+                <div className="h-3 w-[65%] rounded-full bg-linear-to-r from-cyan-300 to-violet-400 shadow-[0_0_12px_#67E8F9]" />
+              </div>
+              <p className="mt-2 text-sm text-[#C7D7FF]">Lección 6 de 9 · 120 XP para el siguiente nivel</p>
+            </div>
+            <p className="font-bold">Hola, soy Zumbi. ¡Te acompaño en cada misión!</p>
+          </div>
         </div>
       </section>
 

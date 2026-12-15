@@ -16,3 +16,81 @@ body {
   background: var(--color-fondo);
   color: var(--color-noche);
 }
+
+/* ---------- Fondo espacial estilo neón ---------- */
+.fondo-espacial {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(ellipse at 75% 20%, rgba(56, 189, 248, 0.35), transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(168, 85, 247, 0.3), transparent 55%),
+    linear-gradient(160deg, #050b2e 0%, #0a2a7a 55%, #062059 100%);
+}
+
+.fondo-espacial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #9be7ff, transparent),
+    radial-gradient(2px 2px at 200px 150px, #ffffff, transparent),
+    radial-gradient(1px 1px at 60px 180px, #c4b5fd, transparent),
+    radial-gradient(1.5px 1.5px at 260px 40px, #9be7ff, transparent),
+    radial-gradient(1px 1px at 160px 200px, #ffffff, transparent);
+  background-size: 300px 220px;
+  animation: estrellas 80s linear infinite;
+}
+
+@keyframes estrellas {
+  to {
+    background-position: 300px 220px;
+  }
+}
+
+.tarjeta-neon {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(103, 232, 249, 0.6);
+  border-radius: 28px;
+  box-shadow:
+    0 0 24px rgba(34, 211, 238, 0.45),
+    0 0 60px rgba(168, 85, 247, 0.25),
+    inset 0 0 20px rgba(34, 211, 238, 0.15);
+}
+
+.boton-neon {
+  background: linear-gradient(90deg, #22d3ee, #6366f1);
+  color: white;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boton-neon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 32px rgba(34, 211, 238, 0.9);
+}
+
+.texto-brillo {
+  text-shadow: 0 0 18px rgba(103, 232, 249, 0.45);
+}
+
+.flotar {
+  animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fondo-espacial::before,
+  .flotar {
+    animation: none;
+  }
+}
